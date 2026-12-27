@@ -1,51 +1,142 @@
+
 (() => {
-  const cfg = window.VEXARION_CONFIG || {};
-  const owner = cfg.githubOwner;
-  const repo = cfg.githubRepo;
-  const configured = owner && owner !== "YOUR_GITHUB_USERNAME" && repo;
-  const releasesUrl = configured ? `https://github.com/${owner}/${repo}/releases` : "https://github.com/";
-  const latestUrl = configured ? `https://api.github.com/repos/${owner}/${repo}/releases/latest` : null;
-  const byId = id => document.getElementById(id);
+    "use strict";
 
-  byId("year").textContent = new Date().getFullYear();
-  byId("releases-link").href = releasesUrl;
-  byId("help-link").href = releasesUrl;
+    const config = window.VEXARION_CONFIG || {};
 
-  const menu = document.querySelector(".menu-toggle");
-  const nav = document.querySelector(".nav");
-  menu.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    menu.setAttribute("aria-expanded", String(open));
-  });
-  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menu.setAttribute("aria-expanded", "false");
-  }));
+    const owner = config.githubOwner || "luhmanovdimon1-debug";
+    const repo = config.githubRepo || "VexarionLauncher-Updates";
+    const assetName = config.assetName || "VexarionLauncher-Setup.exe";
+    const fallbackTag = config.fallbackTag || "v1.0.0";
 
-  if (!latestUrl) {
-    byId("download-button").href = releasesUrl;
-    byId("download-version").textContent = "Ссылка на релизы будет добавлена владельцем сайта";
-    return;
-  }
+    const repositoryUrl = `https://github.com/${owner}/${repo}`;
+    const releasesUrl = `${repositoryUrl}/releases`;
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/releases/latest`;
 
-  fetch(latestUrl, { headers: { "Accept": "application/vnd.github+json" } })
-    .then(r => { if (!r.ok) throw new Error("Release not found"); return r.json(); })
-    .then(release => {
-      const version = release.tag_name || "Последняя версия";
-      byId("version-label").textContent = version;
-      byId("update-version").textContent = version;
-      byId("update-title").textContent = release.name || `VexarionLauncher ${version}`;
-      byId("update-notes").textContent = (release.body || "Описание изменений пока не добавлено.").slice(0, 420);
-      byId("download-version").textContent = `Последняя версия — ${version}`;
-      byId("releases-link").href = release.html_url || releasesUrl;
-      const asset = (release.assets || []).find(a => a.name === cfg.assetName) || (release.assets || []).find(a => /\.(zip|exe)$/i.test(a.name));
-      byId("download-button").href = asset ? asset.browser_download_url : (release.html_url || releasesUrl);
-      if (!asset) byId("download-button").innerHTML = "<span>↗</span> Открыть страницу загрузки";
-    })
-    .catch(() => {
-      byId("download-button").href = releasesUrl;
-      byId("download-version").textContent = "Открой страницу релизов для скачивания";
-      byId("update-title").textContent = "Пока нет опубликованных релизов";
-      byId("update-notes").textContent = "Когда появится первая версия в GitHub Releases, она автоматически отобразится здесь.";
-    });
+    const fallbackDownloadUrl =
+        `${repositoryUrl}/releases/download/${fallbackTag}/${encodeURIComponent(assetName)}`;
+
+    const elements = {
+        downloadButton: document.getElementById("download-button"),
+        downloadVersion: document.getElementById("download-version"),
+        versionLabel: document.getElementById("version-label"),
+        updateVersion: document.getElementById("update-version"),
+        updateTitle: document.getElementById("update-title"),
+        updateNotes: document.getElementById("update-notes"),
+        releasesLink: document.getElementById("releases-link"),
+        helpLink: document.getElementById("help-link"),
+        year: document.getElementById("year")
+    };
+
+    // Ссылки доступны даже без ответа GitHub API.
+    if (elements.downloadButton) {
+        elements.downloadButton.href = fallbackDownloadUrl;
+    }
+
+    if (elements.releasesLink) {
+        elements.releasesLink.href = releasesUrl;
+    }
+
+    if (elements.helpLink) {
+        elements.helpLink.href = releasesUrl;
+    }
+
+    if (elements.year) {
+        elements.year.textContent = new Date().getFullYear();
+    }
+
+    // Получение последней опубликованной версии.
+    async function loadLatestRelease() {
+        try {
+            const response = await fetch(apiUrl, {
+                method: "GET",
+                cache: "no-store",
+                headers: {
+                    "Accept": "application/vnd.github+json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(`GitHub API error: ${response.status}`);
+            }
+
+            const release = await response.json();
+
+            if (!release || !release.tag_name) {
+                throw new Error("Release information not found.");
+            }
+
+            // Ищем установщик с указанным именем.
+            const assets = Array.isArray(release.assets)
+                ? release.assets
+                : [];
+
+            let installer = assets.find(asset =>
+                asset.name.toLowerCase() === assetName.toLowerCase()
+            );
+
+            // Если имя изменилось, ищем другой EXE.
+            if (!installer) {
+                installer = assets.find(asset =>
+                    asset.name.toLowerCase().endsWith(".exe")
+                );
+            }
+
+            if (!installer || !installer.browser_download_url) {
+                throw new Error("Installer EXE not found in latest release.");
+            }
+
+            const version = release.tag_name;
+
+            // Обновляем кнопку скачивания.
+            if (elements.downloadButton) {
+                elements.downloadButton.href = installer.browser_download_url;
+            }
+
+            // Отображаем номер версии.
+            if (elements.downloadVersion) {
+                elements.downloadVersion.textContent =
+                    `Последняя версия — ${version}`;
+            }
+
+            if (elements.versionLabel) {
+                elements.versionLabel.textContent = `Версия ${version}`;
+            }
+
+            if (elements.updateVersion) {
+                elements.updateVersion.textContent = version;
+            }
+
+            // Название обновления.
+            if (elements.updateTitle) {
+                elements.updateTitle.textContent =
+                    release.name || `VexarionLauncher ${version}`;
+            }
+
+            // Описание обновления.
+            if (elements.updateNotes) {
+                elements.updateNotes.textContent =
+                    release.body?.trim() ||
+                    "Обновление VexarionLauncher опубликовано.";
+            }
+
+            console.info("Vexarion: release loaded", version);
+
+        } catch (error) {
+            console.error("Vexarion: failed to load release:", error);
+
+            // При ошибке API кнопка продолжает использовать резервную ссылку.
+            if (elements.downloadVersion) {
+                elements.downloadVersion.textContent =
+                    `Версия ${fallbackTag}`;
+            }
+
+            if (elements.versionLabel) {
+                elements.versionLabel.textContent =
+                    `Версия ${fallbackTag}`;
+            }
+        }
+    }
+
+    loadLatestRelease();
 })();
