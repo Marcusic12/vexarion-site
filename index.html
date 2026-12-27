@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="VexarionLauncher — удобный запуск Minecraft, управление версиями и игра с друзьями.">
+  <title>VexarionLauncher — официальный сайт</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Vexarion — главная">
+      <span class="brand-mark">V</span><span>VEXARION</span>
+    </a>
+    <nav class="nav">
+      <a href="#features">Возможности</a>
+      <a href="#updates">Обновления</a>
+      <a href="#download">Скачать</a>
+    </nav>
+    <a class="top-download" href="#download">Скачать <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> MINECRAFT LAUNCHER</div>
+        <h1>ТВОЙ МИР.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+        <p class="lead">VexarionLauncher — удобный способ запускать Minecraft, управлять игровыми версиями и подключаться к друзьям.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#download"><span>↓</span> Скачать лаунчер</a>
+          <a class="button secondary" href="#features">Узнать больше <span>↘</span></a>
+        </div>
+        <div class="hero-meta"><span class="meta-dot"></span> Для Windows 10 / 11 · 64-bit <span class="meta-sep">|</span> <span id="version-label">Последняя версия</span></div>
+      </div>
+      <div class="launcher-art" aria-label="Декоративная иллюстрация интерфейса лаунчера">
+        <div class="art-glow"></div>
+        <div class="mock-window">
+          <div class="mock-top"><div class="mock-dots"><i></i><i></i><i></i></div><span>VEXARION LAUNCHER</span><span class="mock-status">● ONLINE</span></div>
+          <div class="mock-content">
+            <div class="mock-side"><div class="side-logo">V</div><b>Главная</b><span>Версии</span><span>Настройки</span></div>
+            <div class="mock-main">
+              <div class="mock-tag">ВАШЕ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ</div>
+              <div class="mock-title">MINECRAFT<br><em>1.21.11</em></div>
+              <div class="mock-sub">Готов к запуску</div>
+              <div class="mock-play">▶ &nbsp; ИГРАТЬ</div>
+              <div class="mock-bottom"><span>ПРОФИЛЬ: PLAYER</span><span>FORGE / VANILLA</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-chip chip-one">✦ &nbsp; Быстрый запуск</div>
+        <div class="floating-chip chip-two">◈ &nbsp; Твой игровой профиль</div>
+      </div>
+    </section>
+
+    <section class="stats wrap">
+      <div><strong>01</strong><span>Один удобный лаунчер</span></div>
+      <div><strong>∞</strong><span>Твои игровые приключения</span></div>
+      <div><strong>ПК</strong><span>Windows 10 / 11</span></div>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-heading"><div class="eyebrow">ПОЧЕМУ VEXARION</div><h2>ВСЁ НУЖНОЕ.<br><span>В ОДНОМ МЕСТЕ.</span></h2><p>Продуманный интерфейс для комфортного запуска и управления игрой.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">⚡</div><h3>Удобный запуск</h3><p>Запускай игру из одного окна и держи нужные параметры под рукой.</p></article>
+        <article class="feature-card"><div class="feature-icon">◫</div><h3>Игровые версии</h3><p>Выбирай доступную версию Minecraft и нужную конфигурацию загрузчика.</p></article>
+        <article class="feature-card"><div class="feature-icon">♧</div><h3>Игра с друзьями</h3><p>Быстрый переход к информации о сервере и совместной игре.</p></article>
+      </div>
+    </section>
+
+    <section class="update-section" id="updates">
+      <div class="wrap update-inner">
+        <div><div class="eyebrow">НЕ ПРОПУСКАЙ НОВОЕ</div><h2>ОБНОВЛЕНИЯ<br><span>VEXARION</span></h2><p>Новые версии и изменения будут появляться здесь.</p></div>
+        <div class="update-card"><div class="update-top"><span class="version-pill" id="update-version">Скоро</span><span class="update-date">CHANGELOG</span></div><h3 id="update-title">Первый релиз готовится</h3><p id="update-notes">Следи за обновлениями VexarionLauncher. Описание изменений появится вместе с новой версией.</p><a id="releases-link" href="#" target="_blank" rel="noopener">Все обновления <span>↗</span></a></div>
+      </div>
+    </section>
+
+    <section class="download-section wrap" id="download">
+      <div class="download-panel">
+        <div class="download-copy"><div class="eyebrow"><span class="pulse"></span> НАЧНИ ИГРАТЬ</div><h2>ГОТОВ К<br><span>ЗАПУСКУ?</span></h2><p>Скачай VexarionLauncher и установи его на свой компьютер.</p><div class="download-note">Windows 10 / 11 · 64-bit <span>•</span> Бесплатно</div></div>
+        <div class="download-action"><a class="button primary big" id="download-button" href="#" target="_blank" rel="noopener"><span>↓</span> Скачать для Windows</a><div class="download-version" id="download-version">Последняя версия — уточняется</div><div class="download-help">Проблемы со скачиванием? <a id="help-link" href="#" target="_blank" rel="noopener">Открой страницу релизов</a>.</div></div>
+      </div>
+      <p class="fine-print">Minecraft является товарным знаком Mojang Studios. VexarionLauncher — независимый проект и не связан с Mojang или Microsoft.</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand" href="#home"><span class="brand-mark">V</span><span>VEXARION</span></a><span>© <span id="year"></span> VexarionLauncher</span><a href="#home">Наверх ↑</a></footer>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
